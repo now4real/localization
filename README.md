@@ -1,25 +1,25 @@
 # Now4real Localization Resources
 
-| Language                 | `Widget`                 | `User App`               | `Email`                  |
-| -------------------------| -------------------------| -------------------------| -------------------------|
-| 🇧🇬 Bulgarian `bg`         | ✅                        | ✅                        | ✅                        |
-| 🇩🇪 German `de`            | ✅                        | ✅                        | ✅                        |
-| 🇺🇸 English `en`           | ✅                        | ✅                        | ✅                        |
-| 🇪🇸 Spanish `es`           | ✅                        | ✅                        | ✅                        |
-| 🇫🇷 French `fr`            | ✅                        | ✅                        | ✅                        |
-| 🇮🇹 Italian `it`           | ✅                        | ✅                        | ✅                        |
-| 🇲🇳 Mongolian `mn`         | ✅                        | ✅                        | ✅                        |
-| 🇵🇱 Polish `pl`            | ✅                        | ✅                        | ✅                        |
-| 🇵🇹 Portuguese `pt`        | ✅                        | ✅                        | ✅                        |
-| 🇷🇴 Romanian `ro`          | ✅                        | ✅                        | ✅                        |
-| 🇸🇻 Swedish `sv`           | ✅                        | ✅                        | ✅                        |
+| Language                 | `Widget`                 | `User App`               | `Email`                  | `Chat Rules`             |
+| -------------------------| -------------------------| -------------------------| -------------------------| -------------------------|
+| 🇧🇬 Bulgarian `bg`         | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇩🇪 German `de`            | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇺🇸 English `en`           | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇪🇸 Spanish `es`           | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇫🇷 French `fr`            | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇮🇹 Italian `it`           | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇲🇳 Mongolian `mn`         | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇵🇱 Polish `pl`            | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇵🇹 Portuguese `pt`        | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇷🇴 Romanian `ro`          | ✅                        | ✅                        | ✅                        | ✅                        |
+| 🇸🇻 Swedish `sv`           | ✅                        | ✅                        | ✅                        | ✅                        |
 
 ✅ translation completed  
 ⚠️ partial translation (look for comments "**// TODO**")  
 ❌ translation missing
 
 ## Modules
-The project consists of 3 different modules, each of them is used on different moments of the Now4real user experience.
+The project consists of four modules used in different parts of the Now4real user experience.
 
 We recommend taking into consideration all the files during your contribution, in order to give the users the best experience.
 
@@ -37,6 +37,10 @@ The `email` folder contains email templates.
 
 Each file in this folder is an HTML template.
 The first line of the file is the email's subject, the other lines are the email's body.
+
+### Chat Rules
+
+The `chat-rules.md` file contains the rules shown to chat users. Translate the Markdown text, but keep the same template tags (such as `{{#aiModeration}}` and `{{aiModerationPolicy}}`) in the same order as in `en/chat-rules.md`.
 
 ## Rules for Translators
 

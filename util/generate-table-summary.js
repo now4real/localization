@@ -5,7 +5,6 @@ const path = require('path')
 const fs = require('fs')
 
 // they need to be declared
-const colors = require('colors')
 const languages = require('@cospired/i18n-iso-languages')
 
 // configure your preferred value
@@ -28,15 +27,47 @@ function getJSObject (fileContent) {
     return eval(fileContent.replace('export default', 'obj = '))
 }
 
+function getTemplateTags (fileContent) {
+    return fileContent.match(/\{\{+[^{}]*\}\}+|\{\{+|\}\}+/g) || []
+}
+
+function hasMatchingChatRulesTags (lang, file, fileContent) {
+    const enFileContent = fs.readFileSync(path.join(LOCALIZATION_PATH, 'en', file), 'utf8')
+    const expected = getTemplateTags(enFileContent)
+    const actual = getTemplateTags(fileContent)
+
+    for (let index = 0; index < Math.max(expected.length, actual.length); index++) {
+        if (expected[index] === actual[index]) continue
+
+        const endOfTags = 'end of template tags'
+        console.error(`${lang} - inconsistent template tags for ${file.underline} at tag ${index + 1}. Expected ${expected[index] || endOfTags}, found ${actual[index] || endOfTags}\n`.red)
+        return false
+    }
+
+    return true
+}
+
 function validate (lang, langFilePath) {
-    const file = langFilePath.substring(langFilePath.lastIndexOf('/') + 1)
+    const file = path.basename(langFilePath)
+    const absolutePath = path.join(LOCALIZATION_PATH, langFilePath)
 
     try {
-        const fileContent = fs.readFileSync(langFilePath, 'utf8')
+        const fileContent = fs.readFileSync(absolutePath, 'utf8')
+
+        if (file === 'chat-rules.md') {
+            if (!fileContent.trim()) {
+                console.error(`${lang} - empty ${file.underline} file\n`.red)
+                return PARTIAL
+            }
+
+            if (lang !== 'en' && !hasMatchingChatRulesTags(lang, file, fileContent)) {
+                return PARTIAL
+            }
+        }
 
         // validate js file
         if (lang !== 'en' && file.endsWith('.js')) {
-            const enFileContent = fs.readFileSync(`${LOCALIZATION_PATH}en/${file}`, 'utf8')
+            const enFileContent = fs.readFileSync(path.join(LOCALIZATION_PATH, 'en', file), 'utf8')
 
             const obj = getJSObject(fileContent)
             const enObj = getJSObject(enFileContent)
@@ -44,7 +75,7 @@ function validate (lang, langFilePath) {
             const objKeys = Object.keys(obj)
             const enObjKeys = Object.keys(enObj)
 
-            // the 2 files should contains the same number of keys
+            // the 2 files should contain the same number of keys
             console.assert(objKeys.length === enObjKeys.length, `${lang} - inconsistent size for the ${file.underline} file\n`.red)
 
             // all the keys of the en version should be present in the new file
@@ -103,14 +134,12 @@ function validate (lang, langFilePath) {
             return COMPLETE
         }
     } catch (e) {
-        //console.log(e.message)
-
         // the file does not exist
-        if (e.code == 'ENOENT') {
+        if (e.code === 'ENOENT' && e.path === absolutePath) {
             return MISSING
         }
 
-        process.exit(1)
+        throw e
     }
 }
 
@@ -153,23 +182,25 @@ function createHeader () {
     const widget = '\`Widget\`'
     const userApp = '\`User App\`'
     const email = '\`Email\`'
+    const chatRules = '\`Chat Rules\`'
 
     const dash = '-'
 
-    const firstLine = `| ${language.padEnd(CELL_LENGTH, ' ')}| ${widget.padEnd(CELL_LENGTH, ' ')}| ${userApp.padEnd(CELL_LENGTH, ' ')}| ${email.padEnd(CELL_LENGTH, ' ')}|\n`
-    const secondLine = `| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}|\n`
+    const firstLine = `| ${language.padEnd(CELL_LENGTH, ' ')}| ${widget.padEnd(CELL_LENGTH, ' ')}| ${userApp.padEnd(CELL_LENGTH, ' ')}| ${email.padEnd(CELL_LENGTH, ' ')}| ${chatRules.padEnd(CELL_LENGTH, ' ')}|\n`
+    const secondLine = `| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}| ${dash.repeat(CELL_LENGTH)}|\n`
 
     return firstLine + secondLine
 }
 
-function createRow (lang, widgetStatus, userAppStatus, emailStatus) {
+function createRow (lang, widgetStatus, userAppStatus, emailStatus, chatRulesStatus) {
     lang = `${toFlag(lang)} ${languages.getName(lang, 'en')} \`${lang}\``
 
     widgetStatus = toSymbol(widgetStatus)
     userAppStatus = toSymbol(userAppStatus)
     emailStatus = toSymbol(emailStatus)
+    chatRulesStatus = toSymbol(chatRulesStatus)
 
-    return `| ${lang.padEnd(CELL_LENGTH + 3, ' ')}| ${widgetStatus.padEnd(CELL_LENGTH, ' ')}| ${userAppStatus.padEnd(CELL_LENGTH, ' ')}| ${emailStatus.padEnd(CELL_LENGTH, ' ')}|\n`
+    return `| ${lang.padEnd(CELL_LENGTH + 3, ' ')}| ${widgetStatus.padEnd(CELL_LENGTH, ' ')}| ${userAppStatus.padEnd(CELL_LENGTH, ' ')}| ${emailStatus.padEnd(CELL_LENGTH, ' ')}| ${chatRulesStatus.padEnd(CELL_LENGTH, ' ')}|\n`
 }
 
 function createBody (availableLangs) {
@@ -181,7 +212,8 @@ function createBody (availableLangs) {
         return createRow(lang,
             validate(lang, `${langFolder}widget.js`),
             validate(lang, `${langFolder}user-app.js`),
-            normalize( validate(lang, `${langFolder}email/user-welcome.html`) + validate(lang, `${langFolder}email/user-email-login.html`) + validate(lang, `${langCommonFolder}email/header.html`) + validate(lang, `${langCommonFolder}email/footer.html`), 4 )
+            normalize( validate(lang, `${langFolder}email/user-welcome.html`) + validate(lang, `${langFolder}email/user-email-login.html`) + validate(lang, `${langCommonFolder}email/header.html`) + validate(lang, `${langCommonFolder}email/footer.html`), 4 ),
+            validate(lang, `${langFolder}chat-rules.md`)
         )
     })
     .join('')
