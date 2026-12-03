@@ -1,0 +1,11 @@
+bg
+de
+en
+es
+fr
+it
+mn
+pl
+pt
+ro
+sv

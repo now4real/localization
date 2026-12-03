@@ -43,6 +43,7 @@ The first line of the file is the email's subject, the other lines are the email
 If you want to contribute, please create a pull request to propose an unsupported language or enhance/finalize an existing one. We will take care of validating the proposal and merging it to the master branch.
 
 If the language doesn't exist, clone the **ENGLISH (en)** folder by renaming it to the target language code. We support Alpha-2 codes from https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes (see the "ISO 639-1" column).
+Add the language code to **languages.txt**.
 
 
 If the language is incomplete or can be optimized, feel free to update the existing file.
