@@ -39,6 +39,7 @@ export default {
     'commons.signedWith.noRegistration': 'Энэ чатад нэвтэрсэн',
 
     'commons.close': 'Хаах', // close button
+    'commons.chatRules': 'Чатын дүрэм',
 
     /**
      * Tooltips and balloons on closed widget

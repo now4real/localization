@@ -39,6 +39,7 @@ export default {
     'commons.signedWith.noRegistration': 'Вие сте влезли в чата',
 
     'commons.close': 'Затваряне', // close button
+    'commons.chatRules': 'Правила на чата',
 
     /**
      * Tooltips and balloons on closed widget

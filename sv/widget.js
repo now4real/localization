@@ -39,6 +39,7 @@ export default {
     'commons.signedWith.noRegistration': 'Inloggad i chatten',
 
     'commons.close': 'Stäng', // close button
+    'commons.chatRules': 'Chattregler',
 
     /**
      * Tooltips and balloons on closed widget

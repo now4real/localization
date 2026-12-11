@@ -39,6 +39,7 @@ export default {
     'commons.signedWith.noRegistration': 'Conectat în această chat',
 
     'commons.close': 'Inchide', // close button
+    'commons.chatRules': 'Regulile chatului',
 
     /**
      * Tooltips and balloons on closed widget

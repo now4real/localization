@@ -39,6 +39,7 @@ export default {
     'commons.signedWith.noRegistration': 'Conectado en este chat',
 
     'commons.close': 'Cerrar', // close button
+    'commons.chatRules': 'Reglas del chat',
 
     /**
      * Tooltips and balloons on closed widget
