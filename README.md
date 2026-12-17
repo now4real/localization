@@ -40,7 +40,7 @@ The first line of the file is the email's subject, the other lines are the email
 
 ### Chat Rules
 
-The `chat-rules.md` file contains the rules shown to chat users. Translate the Markdown text, but keep the same template tags (such as `{{#aiModeration}}` and `{{aiModerationPolicy}}`) in the same order as in `en/chat-rules.md`.
+The `chat-rules.md` file contains the rules shown to chat users. Translate the Markdown text, but keep the same template tags (such as `{{#aiModeration}}` and `{{#aiModerationPolicy}}`) in the same order as in `en/chat-rules.md`. Keep the blank lines that precede optional content inside its Mustache block so they disappear when the content is omitted.
 
 ## Rules for Translators
 

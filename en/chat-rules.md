@@ -15,11 +15,13 @@ Messages may be moderated by human moderators, automated filters or AI tools, an
 - Violating someone’s privacy, confidentiality, copyright or other rights, or sharing someone else’s content without the right to do so.
 - Collecting, storing, sharing or otherwise using personal data unlawfully. Only share someone else’s sensitive data, your own sensitive data in a chat that isn’t public, or information about criminal convictions or offenses if the law permits it.
 - Promoting, facilitating or linking to illegal content, services or activities.
-
 {{#aiModeration}}
-## Rules set by the site owner
 
-{{aiModerationPolicy}}
+## Rules set by the site owner
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

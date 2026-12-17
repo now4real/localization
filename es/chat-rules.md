@@ -15,11 +15,13 @@ Los mensajes pueden ser moderados por moderadores, filtros automáticos o herram
 - Violar la privacidad, la confidencialidad, los derechos de autor u otros derechos de alguien, o compartir contenido ajeno sin tener derecho a hacerlo.
 - Recopilar, almacenar, compartir o utilizar datos personales de cualquier otra forma de manera ilegal. Comparte datos sensibles de otras personas, tus propios datos sensibles en un chat que no sea público o información sobre condenas o delitos penales solo si la ley lo permite.
 - Promover, facilitar o enlazar contenido, servicios o actividades ilegales.
-
 {{#aiModeration}}
-## Reglas establecidas por el propietario del sitio
 
-{{aiModerationPolicy}}
+## Reglas establecidas por el propietario del sitio
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

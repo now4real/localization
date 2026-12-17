@@ -15,11 +15,13 @@ Nachrichten können von menschlichen Moderatoren, automatischen Filtern oder KI-
 - Das Verletzen der Privatsphäre, Vertraulichkeit, des Urheberrechts oder anderer Rechte einer Person oder das Teilen fremder Inhalte ohne die entsprechende Berechtigung.
 - Das rechtswidrige Erheben, Speichern, Teilen oder anderweitige Verwenden personenbezogener Daten. Teile sensible Daten anderer Personen, deine eigenen sensiblen Daten in einem nicht öffentlichen Chat oder Informationen über strafrechtliche Verurteilungen oder Straftaten nur, wenn dies gesetzlich zulässig ist.
 - Das Bewerben, Ermöglichen oder Verlinken illegaler Inhalte, Dienste oder Aktivitäten.
-
 {{#aiModeration}}
-## Vom Websitebetreiber festgelegte Regeln
 
-{{aiModerationPolicy}}
+## Vom Websitebetreiber festgelegte Regeln
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

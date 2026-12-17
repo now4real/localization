@@ -15,11 +15,13 @@ I messaggi possono essere moderati da moderatori, filtri automatici o strumenti 
 - Violare la privacy, la riservatezza, il diritto d’autore o altri diritti di qualcuno, oppure condividere contenuti altrui senza averne il diritto.
 - Raccogliere, archiviare, condividere o utilizzare in altro modo i dati personali illegalmente. Condividi dati sensibili di altre persone, i tuoi dati sensibili in una chat non pubblica o informazioni su condanne o reati penali solo se la legge lo consente.
 - Promuovere, agevolare o pubblicare collegamenti a contenuti, servizi o attività illegali.
-
 {{#aiModeration}}
-## Regole stabilite dal proprietario del sito
 
-{{aiModerationPolicy}}
+## Regole stabilite dal proprietario del sito
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

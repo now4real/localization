@@ -15,11 +15,13 @@ Les messages peuvent être modérés par des modérateurs, des filtres automatiq
 - Porter atteinte à la vie privée, à la confidentialité, aux droits d’auteur ou aux autres droits d’autrui, ou partager le contenu d’une autre personne sans y être autorisé.
 - Collecter, stocker, partager ou utiliser de toute autre manière des données personnelles de façon illégale. Ne partagez les données sensibles d’autrui, vos propres données sensibles dans un chat non public ou des informations sur des condamnations ou des infractions pénales que si la loi le permet.
 - Promouvoir, faciliter ou renvoyer vers du contenu, des services ou des activités illégaux.
-
 {{#aiModeration}}
-## Règles définies par le propriétaire du site
 
-{{aiModerationPolicy}}
+## Règles définies par le propriétaire du site
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

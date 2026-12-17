@@ -15,11 +15,13 @@ Meddelanden kan modereras av moderatorer, automatiska filter eller AI-verktyg oc
 - Att kränka någons integritet, sekretess, upphovsrätt eller andra rättigheter, eller dela någon annans innehåll utan rätt att göra det.
 - Att samla in, lagra, dela eller på annat sätt använda personuppgifter olagligt. Dela endast någon annans känsliga uppgifter, dina egna känsliga uppgifter i en chatt som inte är offentlig eller information om fällande domar eller brott om lagen tillåter det.
 - Att främja, underlätta eller länka till olagligt innehåll, olagliga tjänster eller aktiviteter.
-
 {{#aiModeration}}
-## Regler som fastställts av webbplatsens ägare
 
-{{aiModerationPolicy}}
+## Regler som fastställts av webbplatsens ägare
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

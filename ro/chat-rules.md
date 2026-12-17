@@ -15,11 +15,13 @@ Mesajele pot fi moderate de moderatori, filtre automate sau instrumente cu IA ș
 - Încălcarea confidențialității, a drepturilor de autor ori a altor drepturi ale unei persoane, sau distribuirea conținutului altei persoane fără a avea dreptul de a face acest lucru.
 - Colectarea, stocarea, distribuirea sau utilizarea în alt mod a datelor cu caracter personal în mod ilegal. Distribuie datele sensibile ale altor persoane, propriile date sensibile într-un chat care nu este public ori informații despre condamnări sau infracțiuni penale numai dacă legea permite acest lucru.
 - Promovarea, facilitarea sau inserarea de linkuri către conținut, servicii ori activități ilegale.
-
 {{#aiModeration}}
-## Reguli stabilite de proprietarul site-ului
 
-{{aiModerationPolicy}}
+## Reguli stabilite de proprietarul site-ului
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 

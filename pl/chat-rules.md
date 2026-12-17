@@ -15,11 +15,13 @@ Wiadomości mogą być moderowane przez moderatorów, automatyczne filtry lub na
 - Naruszać czyjąś prywatność, poufność, prawa autorskie lub inne prawa, a także udostępniać cudze treści bez uprawnienia.
 - Gromadzić, przechowywać, udostępniać lub w inny sposób wykorzystywać dane osobowe niezgodnie z prawem. Udostępniaj cudze dane wrażliwe, własne dane wrażliwe w czacie niepublicznym albo informacje o wyrokach lub przestępstwach tylko wtedy, gdy zezwala na to prawo.
 - Promować, ułatwiać dostęp do nielegalnych treści, usług lub działań albo zamieszczać do nich linki.
-
 {{#aiModeration}}
-## Zasady ustalone przez właściciela witryny
 
-{{aiModerationPolicy}}
+## Zasady ustalone przez właściciela witryny
+{{#aiModerationPolicy}}
+
+{{.}}
+{{/aiModerationPolicy}}
 {{/aiModeration}}
 {{#hasFilters}}
 
